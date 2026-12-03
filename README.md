@@ -119,6 +119,20 @@ This tool holds plaintext credentials and gives full interactive control of the
 target. Treat the password like any other secret: use the environment variable,
 never commit it, and only run against machines you are authorized to access.
 
+## Appendix: Rust development on a CN-restricted host
+
+The agent host used to build and test this project could not reach
+`static.rust-lang.org`, `crates.io` or `github.com`. `scripts/bootstrap-cn-rust.sh`
+captures the setup that worked there: APT and rustup through the TUNA/NJU
+mirrors, crates.io through USTC's sparse index, plus nightly and `cargo-fuzz`.
+
+```bash
+sudo bash scripts/bootstrap-cn-rust.sh
+```
+
+All mirror hosts and settings are overridable through environment variables;
+no machine-specific values live in the script.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
